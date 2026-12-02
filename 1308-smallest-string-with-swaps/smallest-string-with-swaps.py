@@ -15,12 +15,10 @@ class Solution:
 
             if ra != rb:
                 parent[ra] = rb
-
-        # Connect indices
+    
         for a, b in pairs:
             union(a, b)
 
-        # Group characters by their component
         groups = {}
 
         for i in range(n):
@@ -30,12 +28,9 @@ class Solution:
                 groups[root] = []
 
             groups[root].append(s[i])
-
-        # Sort characters in each group
         for root in groups:
             groups[root].sort(reverse=True)
 
-        # Build the smallest string
         result = []
 
         for i in range(n):
