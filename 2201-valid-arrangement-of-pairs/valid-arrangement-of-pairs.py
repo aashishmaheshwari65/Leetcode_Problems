@@ -8,7 +8,6 @@ class Solution:
             degree[u] += 1
             degree[v] -= 1
 
-        # Find starting node
         start = pairs[0][0]
 
         for node in degree:
@@ -16,7 +15,6 @@ class Solution:
                 start = node
                 break
 
-        # Hierholzer's algorithm
         stack = [start]
         path = []
 
@@ -30,7 +28,6 @@ class Solution:
 
         path.reverse()
 
-        # Convert node path into pairs
         result = []
 
         for i in range(len(path) - 1):
