@@ -3,7 +3,6 @@ class Solution:
         graph = defaultdict(list)
         degree = defaultdict(int)
 
-        # Build directed graph
         for u, v in pairs:
             graph[u].append(v)
             degree[u] += 1
