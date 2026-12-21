@@ -1,22 +1,15 @@
-from functools import lru_cache
-
 class Solution:
     def possiblyEquals(self, s1: str, s2: str) -> bool:
         n, m = len(s1), len(s2)
-
         @lru_cache(None)
         def dfs(i, j, diff):
             if i == n and j == m:
                 return diff == 0
-
-            # Parse numbers from s1
             num = 0
             for k in range(i, min(i + 3, n)):
                 if not s1[k].isdigit():
                     break
-
                 num = num * 10 + int(s1[k])
-
                 if dfs(k + 1, j, diff + num):
                     return True
 
